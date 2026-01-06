@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="TCPIP_TESTER.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:TCPIP_TESTER"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="TCP/IP Tester">
+
+    <Grid Padding="24" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="Mode:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <ComboBox x:ConnectionId='16'
+                x:Name="ModeComboBox"
+                Width="150"
+                SelectedIndex="0"
+                                                                >
+                <ComboBoxItem Content="Client" />
+                <ComboBoxItem Content="Server" />
+            </ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Stretch">
+            <TextBox x:ConnectionId='11'
+                x:Name="IpInput"
+                Width="220"
+                PlaceholderText="Target IP / Hostname" />
+            <TextBox x:ConnectionId='12'
+                x:Name="PortInput"
+                Width="100"
+                PlaceholderText="Port">
+                <TextBox.InputScope>
+                    <InputScope>
+                        <InputScope.Names>
+                            <InputScopeName NameValue="Number" />
+                        </InputScope.Names>
+                    </InputScope>
+                </TextBox.InputScope>
+            </TextBox>
+            <Button x:ConnectionId='13'
+                x:Name="ConnectButton"
+                                           
+                Content="Connect" />
+            <Button x:ConnectionId='14'
+                x:Name="DisconnectButton"
+                                              
+                Content="Disconnect"
+                IsEnabled="False" />
+            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                <TextBlock Text="Status:" VerticalAlignment="Center" />
+                <TextBlock x:ConnectionId='15'
+                    x:Name="StatusTextBlock"
+                    Text="Disconnected"
+                    FontWeight="SemiBold"
+                    VerticalAlignment="Center" />
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBox x:ConnectionId='4'
+                x:Name="SendInput"
+                PlaceholderText="String to send"
+                AcceptsReturn="True"
+                TextWrapping="Wrap"
+                Height="96" />
+
+            <StackPanel
+                Grid.Row="1"
+                Orientation="Horizontal"
+                Spacing="12"
+                Margin="0,8,0,0">
+                <CheckBox x:ConnectionId='9'
+                    x:Name="AppendNewLineCheckBox"
+                    Content="Append newline (CRLF)"
+                    IsChecked="True" />
+                <Button x:ConnectionId='10'
+                    x:Name="SendButton"
+                    Content="Send"
+                                            
+                    IsEnabled="False" />
+            </StackPanel>
+
+            <StackPanel
+                Grid.Row="2"
+                Orientation="Horizontal"
+                Spacing="12"
+                Margin="0,8,0,0">
+                <ComboBox x:ConnectionId='5'
+                    x:Name="PresetComboBox"
+                    Width="280"
+                    PlaceholderText="Saved presets"
+                                                                       />
+                <Button x:ConnectionId='6'
+                    x:Name="SavePresetButton"
+                    Content="Save current text"
+                                                   />
+                <Button x:ConnectionId='7'
+                    x:Name="UpdatePresetButton"
+                    Content="Update selected"
+                                                     />
+                <Button x:ConnectionId='8'
+                    x:Name="DeletePresetButton"
+                    Content="Delete selected"
+                                                     />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="4">
+            <TextBlock
+                Text="Communication log"
+                FontSize="18"
+                FontWeight="SemiBold"
+                Margin="0,0,0,8" />
+            <ListView x:ConnectionId='2'
+                x:Name="LogList"
+                SelectionMode="None"
+                ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackPanel>
+    </Grid>
+</Window>
+
